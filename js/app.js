@@ -16,11 +16,11 @@ function go(k){cur=k;$('#nav').innerHTML=NAV.filter(n=>!n[2]||isAdmin()).map(n=>
 async function dash(){const e=scope(await DB.all('employees')),a=scope(await DB.all('assets')),n=s=>a.filter(x=>x.status===s).length;
 $('#main').innerHTML=`<h2>لوحة التحكم</h2><div class="cards">${[['الموظفون',e.length],['إجمالي المواد',a.length],['متاح',n('متاح')],['مُسلَّم',n('مُسلَّم')],['تالف',n('تالف')]].map(([l,v])=>`<div class="card"><b>${v}</b>${l}</div>`).join('')}</div>`}
 async function list(name){const c=E[name];let rows=await DB.all(name);if(c.dep)rows=scope(rows);const f=c.f.filter(x=>x[2]!=='password').slice(0,5);
-$('#main').innerHTML=`<div class="bar"><h2>${c.t}</h2><input placeholder="بحث..." onkeyup="flt(this.value)"><button onclick="form('${name}')">إضافة</button></div>
+$('#main').innerHTML=`<div class="bar"><h2>${c.t}</h2><input placeholder="بحث..." onkeyup="flt(this.value)"><button onclick="openForm('${name}')">إضافة</button></div>
 <div class="wrap"><table><tr>${f.map(x=>`<th>${x[1].split(' (')[0]}</th>`).join('')}${c.dep&&name!=='users'||name==='users'?'<th>الدائرة</th>':''}<th></th></tr>
-${rows.map(r=>`<tr>${f.map(x=>`<td>${esc(r[x[0]])}</td>`).join('')}${c.dep?`<td>${dn(r.department_id)}</td>`:''}<td><button class="sec" onclick="form('${name}',${r.id})">تعديل</button>${name==='users'?'':`<button class="red" onclick="del('${name}',${r.id})">حذف</button>`}</td></tr>`).join('')||'<tr><td>لا توجد بيانات بعد. اضغط «إضافة».</td></tr>'}</table></div>`}
+${rows.map(r=>`<tr>${f.map(x=>`<td>${esc(r[x[0]])}</td>`).join('')}${c.dep?`<td>${dn(r.department_id)}</td>`:''}<td><button class="sec" onclick="openForm('${name}',${r.id})">تعديل</button>${name==='users'?'':`<button class="red" onclick="del('${name}',${r.id})">حذف</button>`}</td></tr>`).join('')||'<tr><td>لا توجد بيانات بعد. اضغط «إضافة».</td></tr>'}</table></div>`}
 function flt(v){document.querySelectorAll('tr:not(:first-child)').forEach(r=>r.style.display=r.textContent.includes(v)?'':'none')}
-async function form(name,id){const c=E[name],r=id?await DB.get(name,id):{};
+async function openForm(name,id){const c=E[name],r=id?await DB.get(name,id):{};
 let h=`<form onsubmit="save(event,'${name}',${id||0})"><h3>${id?'تعديل':'إضافة'} — ${c.t}</h3>`;
 c.f.forEach(([k,l,t,o])=>{h+=`<label>${l}</label>`+(t==='select'?`<select name="${k}">${o.map(x=>`<option ${x==r[k]?'selected':''}>${x}</option>`).join('')}</select>`:`<input name="${k}" type="${t}" value="${t==='password'?'':esc(r[k])}" ${o===1?'required':''}>`)});
 if(c.dep&&isAdmin())h+=`<label>الدائرة</label><select name="department_id">${name==='users'?'<option value="">— بدون —</option>':''}${DEPTS.map(d=>`<option value="${d.id}" ${d.id==r.department_id?'selected':''}>${esc(d.department_name)}</option>`).join('')}</select>`;
