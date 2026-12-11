@@ -1,0 +1,27 @@
+:root{--bg:#f3f5f4;--ink:#1d2a2a;--pri:#0f5c5c;--pri2:#0b4444;--line:#d6dedc;--warn:#b3261e;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+button,.btn{background:var(--pri);color:#fff;border:0;padding:.45rem .9rem;border-radius:6px;cursor:pointer;font:inherit}
+button:hover{background:var(--pri2)}button.sec{background:#e4ebe9;color:var(--ink)}button.red{background:var(--warn)}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+input,select{width:100%;padding:.45rem;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+label{display:block;margin:.6rem 0 .2rem;font-size:.9rem}
+.login{max-width:360px;margin:12vh auto;background:var(--card);padding:2rem;border-radius:10px;border:1px solid var(--line)}
+.login h1{margin:0 0 1rem;font-size:1.3rem;color:var(--pri)}.login button{width:100%;margin-top:1rem}
+.err{color:var(--warn);min-height:1.4em;margin-top:.5rem}.hint{font-size:.8rem;color:#667}
+.layout{display:flex;min-height:100vh}
+nav{width:210px;background:var(--pri);color:#fff;padding:1rem;flex-shrink:0}
+nav h2{font-size:1rem;margin:0 0 .3rem}nav small{opacity:.8;display:block;margin-bottom:1rem}
+nav a{display:block;color:#fff;padding:.5rem .6rem;border-radius:6px;cursor:pointer;text-decoration:none}
+nav a:hover,nav a.on{background:rgba(255,255,255,.18)}
+main{flex:1;padding:1.2rem;min-width:0}
+.bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}.bar h2{margin:0;flex:1}.bar input{max-width:240px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}th,td{padding:.5rem .7rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e9f0ee;font-size:.9rem}td button{padding:.2rem .6rem;margin-inline-start:.2rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem}.card b{display:block;font-size:2rem;color:var(--pri)}
+dialog{border:0;border-radius:10px;padding:1.2rem;width:min(440px,94vw)}dialog::backdrop{background:rgba(0,0,0,.4)}
+.acts{display:flex;gap:.5rem;margin-top:1rem}h3{margin-top:0}
+#print{display:none}
+@media(max-width:700px){.layout{flex-direction:column}nav{width:100%}}
+@media print{body>*:not(#print){display:none!important}#print{display:block!important;padding:2cm}#print table td,#print table th{white-space:normal}}
